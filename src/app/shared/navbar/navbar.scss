@@ -1,0 +1,126 @@
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(1, 1, 19, 0.9); // subtle dark background
+  backdrop-filter: blur(10px); // glassy effect
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 10px #85d0ff;
+  border-radius: 0 0 15px 15px;
+}
+
+.header-left {
+  .name {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #f0f0f5;
+    line-height: 1.2;
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      text-decoration: none;
+      color: #f0f0f5;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #1da1f2; // highlight on hover (blue)
+      }
+
+      &:after {
+        content: '';
+        display: block;
+        width: 0%;
+        height: 2px;
+        background: #1da1f2;
+        transition: width 0.3s;
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+      }
+
+      &:hover:after {
+        width: 100%;
+      }
+    }
+  }
+
+  .socials {
+    display: flex;
+    gap: 1rem;
+
+    a.icon-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 6px;
+      transition: transform 0.3s, box-shadow 0.3s;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      &:hover {
+        transform: scale(1.1);
+        box-shadow: 0px 0px 10px 2px #85d0ff;
+      }
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .header-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+
+    .nav-links {
+      flex-direction: column;
+      width: 100%;
+
+      a {
+        padding: 0.5rem 0;
+      }
+    }
+
+    .socials {
+      justify-content: flex-start;
+    }
+  }
+}
