@@ -74,3 +74,9 @@ body {
   color: #85dcff;
   background: radial-gradient(circle at center 30%, #071930, #060607);
 }
+
+section {
+  // min-width: 800px;
+  max-width: 1000px;
+  padding: 4rem 3rem;
+}

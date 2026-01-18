@@ -105,13 +105,16 @@
 /* Responsive */
 @media (max-width: 768px) {
   .header {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 1rem;
   }
 
   .header-right {
+    // display: flex;
     flex-direction: column;
+    align-items: center;
     width: 100%;
     gap: 1rem;
 
